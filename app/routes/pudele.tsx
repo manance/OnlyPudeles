@@ -1,6 +1,7 @@
 import type { Route } from "./+types/pudele";
 import type { Bottle } from "../types";
 import { api } from "~/lib/api";
+import { Link } from "react-router";
 
 export async function loader({ params }: Route.LoaderArgs) {
   try {
@@ -24,6 +25,7 @@ export default function Pudele({ loaderData }: Route.ComponentProps) {
   return (
     <div className="p-4">
       <h1>{bottle.name}</h1>
+      <Link to={`/pudeles`}>Back</Link>
       <img src={bottle.img_url} alt={bottle.name} />
       <p>{bottle.description}</p>
     </div>

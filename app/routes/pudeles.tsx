@@ -26,7 +26,6 @@ export default function Pudeles({ loaderData }: Route.ComponentProps) {
           <li key={bottle.id}>
             <img src={bottle.img_url} alt={bottle.name} width={120} />
             <Link to={`/pudeles/${bottle.id}`}>{bottle.name}</Link>
-            <p>{bottle.description}</p>
           </li>
         ))}
       </ul>
