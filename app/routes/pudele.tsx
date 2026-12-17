@@ -15,13 +15,20 @@ export async function loader({ params }: Route.LoaderArgs) {
   }
 }
 
+export function meta({ loaderData }: Route.MetaArgs) {
+  const { bottle, error } = loaderData;
+  return [
+    { title: bottle ? `OnlyPudeles - ${bottle.name}` : "OnlyPudeles - View"},
+  ];
+}
+
 export default function Pudele({ loaderData }: Route.ComponentProps) {
   const { bottle, error } = loaderData;
 
   if (error || !bottle) {
     return <p className="p-4 text-red-600">{error ?? "Bottle not found."}</p>;
   }
-  
+
   return (
     <div className="p-4">
       <h1>{bottle.name}</h1>

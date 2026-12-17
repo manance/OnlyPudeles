@@ -15,8 +15,14 @@ export async function loader() {
   }
 }
 
+export function meta({}: Route.MetaArgs) {
+  return [
+    { title: "OnlyPudeles - List" },
+  ];
+}
+
 export default function Pudeles({ loaderData }: Route.ComponentProps) {
-  const { bottles, error } = loaderData;
+  const { bottles } = loaderData;
 
   return (
     <div className="p-4">
